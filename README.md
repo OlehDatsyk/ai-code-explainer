@@ -4,7 +4,7 @@ An AI-powered web application that explains source code in plain English.
 Paste any code snippet, pick (or auto-detect) the programming language, and
 get a full breakdown: a narrative explanation, line-by-line commentary,
 detected functions and classes, a complexity analysis, potential bugs, and
-concrete improvement suggestions — rendered live with Markdown and syntax
+concrete improvement suggestions - rendered live with Markdown and syntax
 highlighting, in a responsive UI with dark mode.
 
 Built with **Python, Flask, the OpenAI Responses API, HTML, CSS, and
@@ -21,13 +21,13 @@ never used Python, virtual environments, or an AI API before.
 1. [What This Project Demonstrates](#what-this-project-demonstrates)
 2. [Project Structure](#project-structure)
 3. [Prerequisites](#prerequisites)
-4. [Step 1 — Installing Python](#step-1--installing-python)
-5. [Step 2 — Installing Visual Studio Code](#step-2--installing-visual-studio-code)
-6. [Step 3 — Opening the Project in VS Code](#step-3--opening-the-project-in-vs-code)
-7. [Step 4 — Creating a Virtual Environment](#step-4--creating-a-virtual-environment)
-8. [Step 5 — Installing Dependencies](#step-5--installing-dependencies)
-9. [Step 6 — Configuring Your OpenAI API Key](#step-6--configuring-your-openai-api-key)
-10. [Step 7 — Running the App Locally](#step-7--running-the-app-locally)
+4. [Step 1 - Installing Python](#step-1--installing-python)
+5. [Step 2 - Installing Visual Studio Code](#step-2--installing-visual-studio-code)
+6. [Step 3 - Opening the Project in VS Code](#step-3--opening-the-project-in-vs-code)
+7. [Step 4 - Creating a Virtual Environment](#step-4--creating-a-virtual-environment)
+8. [Step 5 - Installing Dependencies](#step-5--installing-dependencies)
+9. [Step 6 - Configuring Your OpenAI API Key](#step-6--configuring-your-openai-api-key)
+10. [Step 7 - Running the App Locally](#step-7--running-the-app-locally)
 11. [Using the App](#using-the-app)
 12. [Folder / File Explanation](#folder--file-explanation)
 13. [How the OpenAI Responses API Is Used](#how-the-openai-responses-api-is-used)
@@ -45,9 +45,9 @@ capabilities of the OpenAI **Responses API**:
 
 | Requirement | Where it lives |
 |---|---|
-| ✅ Responses API | `explainer.py` — `client.responses.create` / `.parse` / `.stream` |
+| ✅ Responses API | `explainer.py` - `client.responses.create` / `.parse` / `.stream` |
 | ✅ Streaming | `explainer.py: stream_narrative_explanation()` + `/api/explain/stream` (Server-Sent Events) |
-| ✅ Structured Output | `explainer.py` — `CodeAnalysis` Pydantic schema passed as `text_format` |
+| ✅ Structured Output | `explainer.py` - `CodeAnalysis` Pydantic schema passed as `text_format` |
 | ✅ Function Calling | `functions.py` (tool definitions + local execution) called from `explainer.py` |
 | ✅ System Prompt | `explainer.py: SYSTEM_PROMPT` |
 | ✅ Temperature | `config.py: OPENAI_TEMPERATURE`, applied to every API call |
@@ -55,9 +55,9 @@ capabilities of the OpenAI **Responses API**:
 Function calling is used to:
 
 - **Detect the programming language** (`detect_programming_language`)
-- **Calculate complexity** (`calculate_complexity` — cyclomatic complexity
+- **Calculate complexity** (`calculate_complexity` - cyclomatic complexity
   and a rough time/space Big-O estimate)
-- **Format the explanation** (`format_explanation_section` — normalizes
+- **Format the explanation** (`format_explanation_section` - normalizes
   markdown text)
 - **Organize the output into structured sections** (`organize_output_sections`)
 
@@ -93,15 +93,15 @@ You will need:
 - A computer running Windows, macOS, or Linux
 - An internet connection
 - An [OpenAI account](https://platform.openai.com/) with billing enabled and
-  an API key (the app calls a paid API — new accounts usually get some free
+  an API key (the app calls a paid API - new accounts usually get some free
   trial credit, but you may need to add a payment method)
 
-No prior Python or Flask experience is required — every step below is
+No prior Python or Flask experience is required - every step below is
 spelled out explicitly.
 
 ---
 
-## Step 1 — Installing Python
+## Step 1 - Installing Python
 
 The app requires **Python 3.10 or newer**.
 
@@ -139,12 +139,12 @@ python3 --version
 ```
 
 > **Note:** On macOS/Linux, the command is usually `python3`, not `python`.
-> The rest of this README uses `python`/`pip` for brevity — substitute
+> The rest of this README uses `python`/`pip` for brevity - substitute
 > `python3`/`pip3` if that's what your system uses.
 
 ---
 
-## Step 2 — Installing Visual Studio Code
+## Step 2 - Installing Visual Studio Code
 
 1. Go to [code.visualstudio.com](https://code.visualstudio.com/).
 2. Download the installer for your operating system and run it, accepting
@@ -161,19 +161,19 @@ automatically detect and use your virtual environment (created in Step 4).
 
 ---
 
-## Step 3 — Opening the Project in VS Code
+## Step 3 - Opening the Project in VS Code
 
 1. Extract/place the `ai-code-explainer` folder somewhere on your computer,
    e.g. `Documents/ai-code-explainer`.
-2. In VS Code: **File → Open Folder…** and select the `ai-code-explainer`
+2. In VS Code: **File -> Open Folder…** and select the `ai-code-explainer`
    folder.
-3. Open the built-in terminal: **Terminal → New Terminal** (or `` Ctrl+` ``).
+3. Open the built-in terminal: **Terminal -> New Terminal** (or `` Ctrl+` ``).
    All commands below are typed into this terminal, from inside the project
    folder.
 
 ---
 
-## Step 4 — Creating a Virtual Environment
+## Step 4 - Creating a Virtual Environment
 
 A virtual environment ("venv") is an isolated Python installation just for
 this project, so its dependencies don't clash with anything else on your
@@ -209,7 +209,7 @@ To deactivate the virtual environment later, simply run `deactivate`.
 
 ---
 
-## Step 5 — Installing Dependencies
+## Step 5 - Installing Dependencies
 
 With the virtual environment **activated** (you see `(venv)` in the
 prompt), install all required packages:
@@ -220,21 +220,21 @@ pip install -r requirements.txt
 
 This installs:
 
-- `flask` — the web framework
-- `openai` — the official OpenAI Python SDK (Responses API client)
-- `python-dotenv` — loads `.env` files into environment variables
-- `pydantic` — defines and validates the structured output schema
+- `flask` - the web framework
+- `openai` - the official OpenAI Python SDK (Responses API client)
+- `python-dotenv` - loads `.env` files into environment variables
+- `pydantic` - defines and validates the structured output schema
 
 If installation succeeds, you'll see a summary ending in something like
 `Successfully installed flask-... openai-... python-dotenv-... pydantic-...`.
 
 ---
 
-## Step 6 — Configuring Your OpenAI API Key
+## Step 6 - Configuring Your OpenAI API Key
 
 1. Get an API key from
    [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
-   (sign in → **Create new secret key**). Copy it immediately — you won't be
+   (sign in -> **Create new secret key**). Copy it immediately - you won't be
    able to view it again later.
 2. In the project root, copy `.env.example` to a new file named `.env`:
 
@@ -255,7 +255,7 @@ If installation succeeds, you'll see a summary ending in something like
 
 > ⚠️ **Never commit `.env` to Git or share it publicly.** It is already
 > listed in `.gitignore` so it won't be tracked by version control. All
-> secrets in this project come exclusively from environment variables —
+> secrets in this project come exclusively from environment variables -
 > nothing is hardcoded in the source code.
 
 You can also adjust other values in `.env`, such as `OPENAI_MODEL` (default
@@ -264,7 +264,7 @@ work fine to get started.
 
 ---
 
-## Step 7 — Running the App Locally
+## Step 7 - Running the App Locally
 
 With the virtual environment still activated and dependencies installed:
 
@@ -299,11 +299,11 @@ To stop the server, go back to the terminal and press `Ctrl+C`.
 3. Click **Explain Code**.
 4. Watch the **Narrative** tab stream in live, word by word.
 5. Switch tabs to see:
-   - **Line-by-Line** — an explanation for every meaningful line
-   - **Functions & Classes** — every top-level function/class detected
-   - **Complexity** — cyclomatic complexity, estimated time/space
+   - **Line-by-Line** - an explanation for every meaningful line
+   - **Functions & Classes** - every top-level function/class detected
+   - **Complexity** - cyclomatic complexity, estimated time/space
      complexity, and a low/moderate/high rating
-   - **Bugs & Fixes** — potential bugs and concrete improvement suggestions
+   - **Bugs & Fixes** - potential bugs and concrete improvement suggestions
 6. Click **Copy** to copy the narrative explanation to your clipboard.
 7. Use the moon/sun icon in the header to toggle dark/light mode (your
    preference is remembered between visits).
@@ -315,7 +315,7 @@ To stop the server, go back to the terminal and press `Ctrl+C`.
 | Path | Purpose |
 |---|---|
 | `app.py` | Flask entry point. Defines routes `/`, `/api/explain`, `/api/explain/stream`, `/healthz`, and wires up error handling. Run this file to start the server. |
-| `explainer.py` | The heart of the AI integration. Defines the `CodeAnalysis` structured-output schema, the system prompt, the function-calling loop, and the streaming generator — all built on the OpenAI Responses API. |
+| `explainer.py` | The heart of the AI integration. Defines the `CodeAnalysis` structured-output schema, the system prompt, the function-calling loop, and the streaming generator - all built on the OpenAI Responses API. |
 | `functions.py` | Defines the JSON schemas for the four callable tools (`detect_programming_language`, `calculate_complexity`, `format_explanation_section`, `organize_output_sections`) and their local Python implementations, plus a dispatcher (`execute_function`). |
 | `config.py` | Loads and validates environment variables (via `python-dotenv`), and configures logging. No other file reads `os.environ` directly. |
 | `templates/index.html` | The single-page UI: code input, language selector, tabbed output panels. |
@@ -403,7 +403,7 @@ usage and billing at [platform.openai.com/usage](https://platform.openai.com/usa
 
 ### The page loads but clicking "Explain Code" does nothing / shows a network error
 - Make sure the Flask server is still running in the terminal.
-- Open the browser's Developer Tools (`F12`) → **Console** and **Network**
+- Open the browser's Developer Tools (`F12`) -> **Console** and **Network**
   tabs to inspect the failing request.
 - Confirm you're visiting `http://127.0.0.1:5000` and not a different port.
 
@@ -419,7 +419,7 @@ then restart the app and visit `http://127.0.0.1:5050`.
 - Corporate proxies/VPNs sometimes buffer Server-Sent Events. Try a direct
   connection or a different network.
 - Check the terminal running `python app.py` for a full stack trace/error
-  log — it will show the underlying exception.
+  log - it will show the underlying exception.
 
 ### `pip install` fails with permission errors
 Make sure your virtual environment is activated (`(venv)` should be visible
@@ -449,13 +449,13 @@ The app produces output similar to (abbreviated):
 - **Narrative:** "This function computes the factorial of a non-negative
   integer `n` using recursion. It validates its input, handles the base
   case, and recurses for all other values..."
-- **Line-by-Line:** a row per line, e.g. line 3 → *"Raises a `ValueError`
+- **Line-by-Line:** a row per line, e.g. line 3 -> *"Raises a `ValueError`
   if `n` is negative, since factorial is undefined for negative numbers."*
-- **Functions & Classes:** `factorial(n)` — *"Recursively computes n!
+- **Functions & Classes:** `factorial(n)` - *"Recursively computes n!
   with input validation and a base case at n == 0."*
 - **Complexity:** Cyclomatic Complexity `3`, Time Complexity `O(n)`, Space
   Complexity `O(n)` (due to recursion stack), Rating **low**.
-- **Bugs & Fixes:** *"No upper bound on `n` — very large inputs will hit
+- **Bugs & Fixes:** *"No upper bound on `n` - very large inputs will hit
   Python's recursion limit and raise `RecursionError`."*
 - **Improvements:** *"Consider an iterative implementation or
   `functools.lru_cache` to avoid recursion-depth issues."*
@@ -467,7 +467,7 @@ Exact wording will vary between runs since it's generated by the model.
 ## Security Notes
 
 - All secrets (API keys, Flask secret key) are read exclusively from
-  environment variables via `config.py` — never hardcoded.
+  environment variables via `config.py` - never hardcoded.
 - `.env` is excluded from version control via `.gitignore`.
 - Request bodies are capped (`MAX_CONTENT_LENGTH`, `MAX_CODE_LENGTH`) to
   reduce abuse/cost risk.
