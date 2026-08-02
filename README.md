@@ -67,21 +67,21 @@ Function calling is used to:
 
 ```
 ai-code-explainer/
-├── app.py                 # Flask application & HTTP routes
-├── explainer.py            # OpenAI Responses API logic (streaming, structured output, function calling)
-├── functions.py            # Function-calling tool schemas + local implementations
-├── config.py                # Environment variable loading & validation
+├── app.py # Flask application & HTTP routes
+├── explainer.py # OpenAI Responses API logic (streaming, structured output, function calling)
+├── functions.py # Function-calling tool schemas + local implementations
+├── config.py # Environment variable loading & validation
 ├── templates/
-│   └── index.html            # Main HTML page
+│   └── index.html # Main HTML page
 ├── static/
 │   ├── css/
-│   │   └── style.css          # Styling, dark/light theme, responsive layout
+│   │   └── style.css # Styling, dark/light theme, responsive layout
 │   └── js/
-│       └── main.js            # Frontend logic: streaming, rendering, tabs, dark mode
-├── requirements.txt         # Python dependencies
-├── .env.example              # Template for environment variables (copy to .env)
-├── .gitignore                 # Files/folders excluded from version control
-└── README.md                  # This file
+│       └── main.js # Frontend logic: streaming, rendering, tabs, dark mode
+├── requirements.txt # Python dependencies
+├── .env.example # Template for environment variables (copy to .env)
+├── .gitignore # Files/folders excluded from version control
+└── README.md # This file
 ```
 
 ---
