@@ -165,7 +165,7 @@ automatically detect and use your virtual environment (created in Step 4).
 
 1. Extract/place the `ai-code-explainer` folder somewhere on your computer,
    e.g. `Documents/ai-code-explainer`.
-2. In VS Code: **File -> Open Folder…** and select the `ai-code-explainer`
+2. In VS Code: **File -> Open Folder...** and select the `ai-code-explainer`
    folder.
 3. Open the built-in terminal: **Terminal -> New Terminal** (or `` Ctrl+` ``).
    All commands below are typed into this terminal, from inside the project
@@ -275,13 +275,13 @@ python app.py
 You should see log output similar to:
 
 ```
-2026-07-08 10:00:00 | INFO     | werkzeug | * Running on http://127.0.0.1:5000
+2026-07-08 10:00:00 | INFO     | werkzeug | * Running on http://127.0.0.1:8000
 ```
 
 Open your browser and go to:
 
 ```
-http://127.0.0.1:5000
+http://127.0.0.1:8000
 ```
 
 You should see the **AI Code Explainer** interface.
@@ -405,10 +405,10 @@ usage and billing at [platform.openai.com/usage](https://platform.openai.com/usa
 - Make sure the Flask server is still running in the terminal.
 - Open the browser's Developer Tools (`F12`) -> **Console** and **Network**
   tabs to inspect the failing request.
-- Confirm you're visiting `http://127.0.0.1:5000` and not a different port.
+- Confirm you're visiting `http://127.0.0.1:8000` and not a different port.
 
-### `Address already in use` / port 5000 busy
-Another process is using port 5000 (common on macOS with AirPlay Receiver).
+### `Address already in use` / port 8000 busy
+Another process is using port 8000 (common on macOS with AirPlay Receiver).
 Either stop that process, or change the port in `.env`:
 ```
 FLASK_PORT=5050

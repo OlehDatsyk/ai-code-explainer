@@ -122,7 +122,7 @@ That's all you need for this project.
 
 ## Step 5 - Open the Project and Fix the Folder Structure
 
-1. In VS Code, go to **File -> Open Folder…** and select the
+1. In VS Code, go to **File -> Open Folder...** and select the
    `ai-code-explainer` project folder.
 2. You'll see all the project files listed in the sidebar on the left.
 3. **Create the two folders this project expects:**
@@ -289,7 +289,7 @@ python app.py
 
 You should see output ending with something like:
 ```
-* Running on http://127.0.0.1:5000
+* Running on http://127.0.0.1:8000
 ```
 
 Leave this terminal window open - closing it stops the server.
@@ -299,7 +299,7 @@ Leave this terminal window open - closing it stops the server.
 ## Step 12 - Test the Application
 
 1. Open your web browser.
-2. Go to **http://127.0.0.1:5000**
+2. Go to **http://127.0.0.1:8000**
 3. You should see the AI Code Explainer interface.
 4. Paste a small snippet of code (a few lines is fine to start) into the
    input box, pick a language or leave it on "Auto-detect," and click the
@@ -364,8 +364,8 @@ moving the files into them). Go back and do that first.
 Same root cause as above - `style.css` needs to be inside
 `static/css/style.css` exactly, matching what `index.html` requests.
 
-**"Address already in use" / port 5000 error**
-Something else is already using port 5000. Either close that program, or
+**"Address already in use" / port 8000 error**
+Something else is already using port 8000. Either close that program, or
 change `FLASK_PORT` in your `.env` file to something like `5050`, then
 open `http://127.0.0.1:5050` instead.
 

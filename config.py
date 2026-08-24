@@ -93,7 +93,7 @@ class Config:
             flask_secret_key=os.getenv("FLASK_SECRET_KEY", "dev-secret-change-me"),
             flask_debug=_get_bool("FLASK_DEBUG", False),
             flask_host=os.getenv("FLASK_HOST", "127.0.0.1"),
-            flask_port=_get_int("FLASK_PORT", 5000),
+            flask_port=_get_int("FLASK_PORT", 8000),
             max_code_length=_get_int("MAX_CODE_LENGTH", 20000),
             request_timeout_seconds=_get_int("REQUEST_TIMEOUT_SECONDS", 60),
             log_level=os.getenv("LOG_LEVEL", "INFO").upper(),

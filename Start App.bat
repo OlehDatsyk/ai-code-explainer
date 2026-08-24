@@ -3,9 +3,9 @@ setlocal enabledelayedexpansion
 title AI Code Explainer - Launcher
 cd /d "%~dp0"
 
-echo ============================================
-echo   AI Code Explainer - Windows Launcher
-echo ============================================
+echo ==================================================================
+echo   AI Code Explainer - Windows Launcher (Was made by Oleh Datsyk)
+echo ==================================================================
 echo.
 
 REM ---------------------------------------------------------------
@@ -122,7 +122,7 @@ REM ---------------------------------------------------------------
 echo [6/6] Starting AI Code Explainer...
 echo.
 echo       Once the server starts, open this URL in your browser:
-echo       http://127.0.0.1:5000
+echo       http://127.0.0.1:8000
 echo.
 echo       Press CTRL+C in this window to stop the server.
 echo ============================================
