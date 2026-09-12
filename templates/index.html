@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Code Explainer</title>
+  <meta name="description" content="Paste any code and get an AI-powered explanation, complexity analysis, and improvement suggestions." />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <!-- Markdown rendering -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <!-- Syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__brand">
+      <span class="app-header__logo" aria-hidden="true">&lt;/&gt;</span>
+      <h1>AI Code Explainer</h1>
+    </div>
+    <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <span id="theme-icon">🌙</span>
+    </button>
+  </header>
+
+  <main class="layout">
+    <!-- Input panel -->
+    <section class="panel input-panel" aria-label="Code input">
+      <div class="panel__header">
+        <h2>Your Code</h2>
+        <div class="field">
+          <label for="language-select">Language</label>
+          <select id="language-select">
+            <option value="">Auto-detect</option>
+            <option value="python">Python</option>
+            <option value="javascript">JavaScript</option>
+            <option value="typescript">TypeScript</option>
+            <option value="java">Java</option>
+            <option value="c#">C#</option>
+            <option value="c++">C++</option>
+            <option value="c">C</option>
+            <option value="go">Go</option>
+            <option value="php">PHP</option>
+            <option value="ruby">Ruby</option>
+            <option value="rust">Rust</option>
+            <option value="sql">SQL</option>
+            <option value="html">HTML</option>
+          </select>
+        </div>
+      </div>
+
+      <textarea
+        id="code-input"
+        class="code-textarea"
+        placeholder="Paste your source code here..."
+        spellcheck="false"
+        autocomplete="off"
+      ></textarea>
+
+      <div class="panel__footer">
+        <span id="char-count" class="char-count">0 characters</span>
+        <div class="actions">
+          <button id="clear-btn" class="btn btn--ghost" type="button">Clear</button>
+          <button id="explain-btn" class="btn btn--primary" type="button">
+            <span id="explain-btn-label">Explain Code</span>
+          </button>
+        </div>
+      </div>
+
+      <p id="error-banner" class="error-banner" role="alert" hidden></p>
+    </section>
+
+    <!-- Output panel -->
+    <section class="panel output-panel" aria-label="Explanation output">
+      <div class="panel__header">
+        <h2>Explanation</h2>
+        <button id="copy-btn" class="btn btn--ghost btn--small" type="button" disabled>
+          Copy
+        </button>
+      </div>
+
+      <nav class="tabs" id="tabs" aria-label="Explanation sections">
+        <button class="tab tab--active" data-tab="narrative" type="button">Narrative</button>
+        <button class="tab" data-tab="line-by-line" type="button">Line-by-Line</button>
+        <button class="tab" data-tab="structure" type="button">Functions &amp; Classes</button>
+        <button class="tab" data-tab="complexity" type="button">Complexity</button>
+        <button class="tab" data-tab="bugs" type="button">Bugs &amp; Fixes</button>
+      </nav>
+
+      <div class="tab-panels">
+        <div id="tab-narrative" class="tab-panel tab-panel--active">
+          <div id="narrative-output" class="markdown-body empty-state">
+            Paste some code and click <strong>Explain Code</strong> to get started.
+          </div>
+        </div>
+
+        <div id="tab-line-by-line" class="tab-panel">
+          <div id="line-by-line-output" class="empty-state">No analysis yet.</div>
+        </div>
+
+        <div id="tab-structure" class="tab-panel">
+          <div id="structure-output" class="empty-state">No analysis yet.</div>
+        </div>
+
+        <div id="tab-complexity" class="tab-panel">
+          <div id="complexity-output" class="empty-state">No analysis yet.</div>
+        </div>
+
+        <div id="tab-bugs" class="tab-panel">
+          <div id="bugs-output" class="empty-state">No analysis yet.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>AI Code Explainer &mdash; powered by the OpenAI Responses API</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
