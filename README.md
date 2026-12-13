@@ -1,5 +1,9 @@
 # AI Code Explainer
 
+> **Live demo:** [ai-code-explainer-5vkk.onrender.com](https://ai-code-explainer-5vkk.onrender.com) · **Repository:** [OlehDatsyk/ai-code-explainer](https://github.com/OlehDatsyk/ai-code-explainer)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 An AI-powered web application that explains source code in plain English.
 Paste any code snippet, pick (or auto-detect) the programming language, and
 get a full breakdown: a narrative explanation, line-by-line commentary,
